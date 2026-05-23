@@ -1,30 +1,19 @@
 package ru.kpfu.itis.sorokin.model;
 
-import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
 
-import java.util.List;
+public enum Role implements GrantedAuthority {
+    ADMIN("ADMIN"),
+    USER("USER");
 
-@Entity
-@Table(name = "roles")
-public class Role {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private final String role;
 
-    private String name;
-
-    @ManyToMany(mappedBy = "roles")
-    private List<User> users;
-
-    public Long getId() {
-        return id;
+    Role(String role) {
+        this.role = role;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public List<User> getUsers() {
-        return users;
+    @Override
+    public String getAuthority() {
+        return "ROLE_" + role;
     }
 }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd">
+
+    <changeSet id="2026-05-23--01-fix-user-role-table" author="egorsorokin" failOnError="false">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="user_role" columnName="role_id"/>
+        </preConditions>
+        <dropForeignKeyConstraint baseTableName="user_role"
+                                  constraintName="fkt7e7djp752sqn6w22i6ocqy6q"/>
+        <dropColumn tableName="user_role" columnName="role_id"/>
+    </changeSet>
+
+    <changeSet id="2026-05-23--02-drop-roles-table" author="egorsorokin" failOnError="false">
+        <preConditions onFail="MARK_RAN">
+            <tableExists tableName="roles"/>
+        </preConditions>
+        <dropTable tableName="roles"/>
+    </changeSet>
+
+</databaseChangeLog>

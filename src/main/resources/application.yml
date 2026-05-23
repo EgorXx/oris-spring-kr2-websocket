@@ -39,6 +39,11 @@ spring:
           starttls:
             enable: true
 
+jwt:
+  secret:
+    access: and0LnNlY3JldC5hY2Nlc3Muand0LnNlY3JldC5hY2Nlc3M=
+    refresh: and0LnNlY3JldC5yZWZyZXNoLmp3dC5zZWNyZXQucmVmcmVzaA==
+
 mail:
   sender: Test Application
   from: ${spring.mail.username}

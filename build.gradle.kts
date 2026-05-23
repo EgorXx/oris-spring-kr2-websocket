@@ -14,6 +14,7 @@ version = "1.0-SNAPSHOT"
 val jakartaVersion: String by project
 val postgresVersion: String by project
 val springSecurityVersion: String by project
+val jwtVersion: String by project
 
 repositories {
     mavenCentral()
@@ -37,6 +38,9 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-freemarker")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
     implementation("org.springframework.boot:spring-boot-starter-aop")
+    implementation("io.jsonwebtoken:jjwt-api:$jwtVersion")
+    implementation("io.jsonwebtoken:jjwt-impl:$jwtVersion")
+    implementation("io.jsonwebtoken:jjwt-jackson:$jwtVersion")
 //    implementation("javax.mail:javax.mail-api:1.6.2")
     implementation("org.springframework.boot:spring-boot-starter-mail")
     implementation("org.liquibase:liquibase-core:4.31.1")
