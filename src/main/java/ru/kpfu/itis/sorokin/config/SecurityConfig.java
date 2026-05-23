@@ -34,7 +34,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(csrf -> csrf.disable())
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .authorizeHttpRequests(authorizeRequests -> authorizeRequests
+                        .requestMatchers("/webjars/**", "/js/**").permitAll()
+                        .requestMatchers("/chat/public").permitAll()
+                        .requestMatchers("/ws/**").hasRole("USER")
+                        .requestMatchers("/chat/**").hasRole("USER")
                         .requestMatchers("/index", "/register", "/notes/public", "/login", "/verification").anonymous()
                         .requestMatchers("/notes/**").hasRole("USER")
                         .requestMatchers("/admin/**").hasAnyRole("ADMIN")

@@ -6,4 +6,5 @@
 
     <include file="v1/2026-04-04--01-init-table.xml" relativeToChangelogFile="true"/>
     <include file="v1/2026-05-23--01-fix-user-role-table.xml" relativeToChangelogFile="true"/>
+    <include file="v1/2026-05-23--02-create-chat-message-table.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>
